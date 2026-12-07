@@ -19,9 +19,11 @@ opts.register('numStreams', 0, vpo.VarParsing.multiplicity.singleton, vpo.VarPar
               'number of streams')
 opts.register('reco', 'default', vpo.VarParsing.multiplicity.singleton, vpo.VarParsing.varType.string,
               'HLT reconstruction variant: default, trimmedTracking, mixedPF')
-opts.register('jetThresholds', '40,60,80,110,140,200,260,320,400,450,500,520,550',
+opts.register('jetThresholds', '520',
               vpo.VarParsing.multiplicity.singleton, vpo.VarParsing.varType.string,
-              'comma-separated HLT_AK4PFPuppiJet<T> thresholds (520 already exists in the menu)')
+              'comma-separated HLT_AK4PFPuppiJet<T> thresholds. Default 520 = only the path of the '
+              'menu, no paths added. Other values add study paths (clones of the 520 path), '
+              'e.g. 40,60,80,110,140,200,260,320,400,450,500,520,550')
 opts.register('l1SeededLadder', False, vpo.VarParsing.multiplicity.singleton, vpo.VarParsing.varType.bool,
               'seed the added single-jet paths with the L1 seed of HLT_AK4PFPuppiJet520 (pSinglePuppiJet230)')
 opts.register('wantSummary', False, vpo.VarParsing.multiplicity.singleton, vpo.VarParsing.varType.bool,
@@ -78,5 +80,7 @@ if opts.dumpPython is not None:
   open(opts.dumpPython, 'w').write(process.dumpPython())
   print('>>> process dumped to', opts.dumpPython)
 
-print('>>> HLT_AK4PFPuppiJet thresholds :', thresholds, '(L1-seeded)' if opts.l1SeededLadder else '(unseeded)')
+added = [t for t in thresholds if t != 520]
+print('>>> HLT_AK4PFPuppiJet thresholds :', thresholds,
+      ('(added paths %s)' % ('L1-seeded' if opts.l1SeededLadder else 'unseeded')) if added else '(menu path only)')
 print('>>> output NanoAOD               :', opts.output)

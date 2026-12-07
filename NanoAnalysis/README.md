@@ -68,7 +68,7 @@ python3 merge_phase2.py -i out/ -t qcdflat                       # from a local 
 python3 merge_phase2.py -n qcdflat_mixedpf -t qcdflat -v B       # a second variant of the same tag
 ```
 - **File name:** the plotting scripts find their input by the pattern `<YYYY>_<tag>_<letter>.root`.
-- **Year and letter are only labels for MC.** Use the letter to put variants side by side, e.g. A = default reco, B = `reco=mixedPF`, C = `l1SeededLadder=True`. They then appear as separate "eras" in overlays and tables.
+- **Year and letter are only labels for MC.** Use the letter to put variants side by side, e.g. A = default reco, B = `reco=mixedPF`. They then appear as separate "eras" in overlays and tables.
 - **`--year-file`:** also writes `<YYYY>_<tag>.root`, which `plot_year.py` needs.
 
 ### 4. Plots

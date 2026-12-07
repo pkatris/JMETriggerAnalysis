@@ -4,8 +4,9 @@ into a job that writes a NanoAOD usable by the Run-3 NanoAnalysis framework.
 What it adds, in the same cmsRun process as the HLT (so the HLT products are
 still in memory and nothing big is written to disk):
 
-  1. HLT_AK4PFPuppiJet<T> paths for a ladder of thresholds (clones of
-     HLT_AK4PFPuppiJet520, only the HLT1PFJet MinPt differs).
+  1. Optional: HLT_AK4PFPuppiJet<T> study paths for thresholds other than 520
+     (clones of HLT_AK4PFPuppiJet520, only the HLT1PFJet MinPt differs). With the
+     default thresholds ([520]) no path is added and only the menu path is used.
   2. L1_<seed> bits mirroring the Phase-2 L1 GT paths (p<seed>), because
      NanoAODOutputModule only writes trigger bits named HLT*/L1*/Flag*.
   3. Flat tables:

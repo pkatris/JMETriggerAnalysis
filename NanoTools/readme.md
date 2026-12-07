@@ -19,7 +19,7 @@ cd $CMSSW_BASE/src && cmsenv && scram b -j 8
 | branches | source |
 |---|---|
 | `TrigObj_id/pt/eta/phi/mass/filterBits` | `hltTriggerSummaryAOD`, jets have `id == 1` |
-| `HLT_AK4PFPuppiJet<T>` | 520 from the menu + ladder added by the customization |
+| `HLT_AK4PFPuppiJet520` | the single-jet path of the menu (plus any study thresholds requested with `jetThresholds`) |
 | `HLT_*` | all other menu paths |
 | `L1_<seed>` | Phase-2 L1 GT decisions (mirrors of the `p<seed>` paths), e.g. `L1_SinglePuppiJet230` |
 | `hltAK4PuppiJet_*` | `hltAK4PFPuppiJets` (uncorrected) |
@@ -32,7 +32,7 @@ cd $CMSSW_BASE/src && cmsenv && scram b -j 8
 | bit | filter |
 |---|---|
 | 0 | any `hltSingleAK4PFPuppiJet*` (analogue of Run-3 bit 42 "SinglePFJetX") |
-| 1..N | `hltSingleAK4PFPuppiJet<T>`, one per threshold, ascending (default 40 ... 550 → bits 1..13) |
+| 1..N | `hltSingleAK4PFPuppiJet<T>`, one per threshold, ascending (default: only 520 → bit 1) |
 
 ### Workflow
 1. **Produce NanoAOD** (`NTuplizers/test`):
@@ -44,15 +44,16 @@ cd $CMSSW_BASE/src && cmsenv && scram b -j 8
    # by hand
    cmsRun jmeTriggerNTuple_L1Only_cfg.py inputFiles=<RAW> maxEvents=10 output=L1_output.root
    cmsRun jmeTriggerNano_cfg.py inputFiles=file:L1_output.root output=nano.root \
-          [jetThresholds=40,60,...] [l1SeededLadder=True] [reco=mixedPF] [numThreads=4]
+          [reco=mixedPF] [numThreads=4] [jetThresholds=40,60,...,520] [l1SeededLadder=True]
 
    # CRAB (chunks of 5 events, merged with haddnano.py)
    crab submit -c crab_nano_cfg.py
    ```
-   By default the added `HLT_AK4PFPuppiJet<T>` paths are **unseeded**, so the
-   turn-on is the HLT alone. With `l1SeededLadder=True` they use the L1 seed of the
-   520 path (`pSinglePuppiJet230`); thresholds well below that seed are then
-   L1-limited. `HLT_AK4PFPuppiJet520` itself is never changed.
+   By default only the menu path `HLT_AK4PFPuppiJet520` is used; it keeps its L1 seed
+   (`pSinglePuppiJet230`). `jetThresholds` adds further thresholds as study paths
+   (clones of the 520 path, not part of the menu): unseeded by default, so their
+   turn-on is the HLT alone, or with the 520 L1 seed if `l1SeededLadder=True`.
+   `HLT_AK4PFPuppiJet520` itself is never changed.
 
 2. **Analyse** (`NanoAnalysis/test`):
    ```shell

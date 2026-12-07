@@ -16,9 +16,11 @@ hard-coded in the analysis.
 """
 import FWCore.ParameterSet.Config as cms
 
-# AK4 single-jet ladder; 520 is the path shipped in HLT:75e33, the others are
-# added by customizePhase2HLTNano.addSingleAK4PFPuppiJetPaths
-DEFAULT_SINGLEJET_THRESHOLDS = [40, 60, 80, 110, 140, 200, 260, 320, 400, 450, 500, 520, 550]
+# AK4 single-jet thresholds. Default: only HLT_AK4PFPuppiJet520, the single-jet path
+# shipped in HLT:75e33 (bit 0 = any, bit 1 = 520). Further thresholds can be requested
+# (jetThresholds option of jmeTriggerNano_cfg.py); customizePhase2HLTNano then adds
+# them as clones of the 520 path, e.g. [40, 60, 80, 110, 140, 200, 260, 320, 400, 450, 500, 520, 550]
+DEFAULT_SINGLEJET_THRESHOLDS = [520]
 
 TRIGGERJET = 85  # trigger::TriggerObjectType::TriggerJet
 

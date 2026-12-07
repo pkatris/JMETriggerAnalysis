@@ -10,7 +10,7 @@ import os
 
 import ROOT
 
-DEFAULT_LEGS = [40, 60, 80, 110, 140, 200, 260, 320, 400, 450, 500, 520, 550]
+DEFAULT_LEGS = [520]  # only used if a file carries no trigobj_bits
 REF_LABELS = {"GenJet": "gen probe jet", "Jet": "offline probe jet"}
 
 
